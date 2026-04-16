@@ -78,8 +78,7 @@ async def get_backend_data(path: str, params: dict = None) -> dict:
 async def root(request: Request):
     # Fetch base UI translations and config
     data = await get_backend_data("bootstrap", params={"lang": "english"})
-    return templates.TemplateResponse("login.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "login.html", {
         "firebase_config": data.get("firebase_config", {}),
         "ui": data.get("ui", {})
     })
@@ -97,8 +96,7 @@ async def dashboard(request: Request, category: str = None, country: str = None,
         return HTMLResponse(content=f"<h1>Backend Sync Error</h1><p>{data.get('message', 'Unreachable')}</p>", status_code=503)
 
     # RENDER LOCAL TEMPLATE WITH REMOTE DATA
-    return templates.TemplateResponse("dashboard.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "dashboard.html", {
         "digest": data.get("digest", {}),
         "date": data.get("date", "Syncing..."),
         "firebase_config": data.get("firebase_config", {}),
@@ -119,8 +117,7 @@ async def dashboard(request: Request, category: str = None, country: str = None,
 @app.get("/saved", response_class=HTMLResponse)
 async def saved(request: Request):
     data = await get_backend_data("bootstrap")
-    return templates.TemplateResponse("saved.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "saved.html", {
         "firebase_config": data.get("firebase_config", {}),
         "ui": data.get("ui", {})
     })
@@ -128,8 +125,7 @@ async def saved(request: Request):
 @app.get("/history", response_class=HTMLResponse)
 async def history(request: Request):
     data = await get_backend_data("bootstrap")
-    return templates.TemplateResponse("history.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "history.html", {
         "firebase_config": data.get("firebase_config", {}),
         "ui": data.get("ui", {})
     })
@@ -137,8 +133,7 @@ async def history(request: Request):
 @app.get("/mock-test", response_class=HTMLResponse)
 async def mock_test(request: Request):
     data = await get_backend_data("bootstrap")
-    return templates.TemplateResponse("mock_test.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "mock_test.html", {
         "firebase_config": data.get("firebase_config", {}),
         "ui": data.get("ui", {})
     })
@@ -146,8 +141,7 @@ async def mock_test(request: Request):
 @app.get("/universe", response_class=HTMLResponse)
 async def universe(request: Request):
     data = await get_backend_data("bootstrap")
-    return templates.TemplateResponse("universe.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "universe.html", {
         "firebase_config": data.get("firebase_config", {}),
         "ui": data.get("ui", {})
     })
@@ -186,8 +180,7 @@ async def student_news(request: Request, category: str = "All Updates", country:
     # Get trends if available
     trends = await get_backend_data("get-student-trends", params={"country": country})
 
-    return templates.TemplateResponse("student_news.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "student_news.html", {
         "firebase_config": bootstrap_data.get("firebase_config", {}),
         "ui": ui,
         "digest": bootstrap_data.get("digest", {}),
@@ -206,8 +199,7 @@ async def personal_agent(request: Request, lang: str = "english"):
         "Artificial Intelligence", "Blockchain", "OpenAI", "Bitcoin", "EV Market", 
         "SpaceX", "Cybersecurity", "Climate Change", "Stock Market", "Semiconductors"
     ]
-    return templates.TemplateResponse("personal_agent.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "personal_agent.html", {
         "firebase_config": data.get("firebase_config", {}),
         "ui": data.get("ui", {}),
         "lang": lang,
@@ -217,8 +209,7 @@ async def personal_agent(request: Request, lang: str = "english"):
 @app.get("/business-intelligence", response_class=HTMLResponse)
 async def business_intel(request: Request, lang: str = "english"):
     data = await get_backend_data("bootstrap", params={"lang": lang})
-    return templates.TemplateResponse("business_intel.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "business_intel.html", {
         "firebase_config": data.get("firebase_config", {}),
         "ui": data.get("ui", {}),
         "premium_intel": data.get("digest", {}).get("premium_intel", []),
