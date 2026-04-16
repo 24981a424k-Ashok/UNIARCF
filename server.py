@@ -15,7 +15,7 @@ logger = logging.getLogger("UNI-ARC-FRONTEND")
 # -------------------------------------------------------
 # CONFIGURATION
 # -------------------------------------------------------
-FRONTEND_PORT = 3000
+FRONTEND_PORT = int(os.getenv("PORT", 3000))
 # Important: This points to your hosted Backend (or localhost for dev)
 # For Firebase, update this to your firebase function/app URL
 BACKEND_URL   = os.getenv("BACKEND_URL", "https://uniarcb-production.up.railway.app")
@@ -232,4 +232,4 @@ if __name__ == "__main__":
     print(f"  UI URL      : http://127.0.0.1:{FRONTEND_PORT}")
     print(f"  API Backend : {BACKEND_URL}")
     print(f"{'='*60}\n")
-    uvicorn.run("server:app", host="0.0.0.0", port=FRONTEND_PORT, reload=True)
+    uvicorn.run("server:app", host="0.0.0.0", port=FRONTEND_PORT)
