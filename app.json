@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "UNI ARC",
+    "slug": "uni-arc-native",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./static/favicon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./static/favicon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#050816"
+    },
+    "assetBundlePatterns": [
+      "static/**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.uniarc.news"
+    },
+    "android": {
+      "package": "com.uniarc.news",
+      "adaptiveIcon": {
+        "foregroundImage": "./static/favicon.png",
+        "backgroundColor": "#050816"
+      }
+    },
+    "web": {
+      "favicon": "./static/favicon.png"
+    },
+    "extra": {
+      "apiBaseUrl": "https://uniarcb-production.up.railway.app"
+    }
+  }
+}
